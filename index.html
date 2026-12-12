@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lake Finder">
+<meta name="description" content="Fishing map for Minnesota and North Dakota lakes: depth contours, public accesses, ice info and regulations links.">
+<title>Lake Finder · MN + ND</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+
+<header id="topbar">
+  <div class="searchwrap">
+    <input id="search" type="search" placeholder="Search lakes (MN + ND)…" autocomplete="off" enterkeyhint="search" aria-label="Search lakes">
+    <button id="searchClear" class="iconbtn small" aria-label="Clear search" hidden>✕</button>
+  </div>
+  <ul id="results" role="listbox" hidden></ul>
+</header>
+
+<nav id="fabs">
+  <button id="btnLocate" class="fab" aria-label="Show my location" title="My location">
+    <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+  <button id="btnLayers" class="fab" aria-label="Layers" title="Layers">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 2 8l10 5 10-5-10-5zm-10 9 10 5 10-5M2 16l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="btnIce" class="fab" aria-label="Ice info" title="Ice">❄️</button>
+  <button id="btnRegs" class="fab" aria-label="Fishing regulations" title="Regulations">📘</button>
+</nav>
+
+<div id="depthLegend" hidden>Depth contours in feet · tap water for nearest contour</div>
+<div id="toast" role="status" hidden></div>
+
+<section id="sheet" class="collapsed" aria-live="polite">
+  <div class="grab" id="grab"><span></span></div>
+  <button id="sheetClose" class="iconbtn" aria-label="Close panel">✕</button>
+  <div id="sheetBody"></div>
+</section>
+
+<template id="layersTpl">
+  <h2>Map layers</h2>
+  <div class="group">
+    <h3>Base map</h3>
+    <label class="row"><input type="radio" name="base" value="topo"> Streets / topo</label>
+    <label class="row"><input type="radio" name="base" value="sat"> Satellite</label>
+    <label class="row"><input type="radio" name="base" value="dark"> Dark</label>
+  </div>
+  <div class="group">
+    <h3>Depth (live from the state GIS servers)</h3>
+    <label class="row"><input type="checkbox" data-ov="mnDepth"> MN DNR bathymetry (shaded + contours)</label>
+    <label class="row"><input type="checkbox" data-ov="ndDepth"> ND Game &amp; Fish lake contours</label>
+    <p class="note">Contours show up as you zoom in on a mapped lake. Not every lake has been mapped.</p>
+  </div>
+  <div class="group">
+    <h3>Access</h3>
+    <label class="row"><input type="checkbox" data-ov="mnAcc"> <span class="dot mn-trailer"></span> MN public water accesses</label>
+    <label class="row"><input type="checkbox" data-ov="ndAcc"> <span class="dot nd-ramp"></span> ND boat ramps &amp; fishing access</label>
+  </div>
+  <div class="group">
+    <h3>Ice</h3>
+    <label class="row"><input type="checkbox" data-ov="iceOut"> MN ice-out reports (latest year, DNR)</label>
+  </div>
+  <div class="legend">
+    <span><i class="dot mn-trailer"></i>MN trailer launch</span>
+    <span><i class="dot mn-carry"></i>MN carry-in</span>
+    <span><i class="dot nd-ramp"></i>ND boat ramp</span>
+    <span><i class="dot nd-other"></i>ND shore/pier/dock</span>
+  </div>
+</template>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
